@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f4">
+<title>A Little World Called Abby</title>
+<style>
+:root{--rose:#d86b87;--deep:#733b50;--cream:#fff8f5;--ink:#49323b;--pink:#f8dce4;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(145deg,#fff8f5 0%,#fce8ee 48%,#f7e4ed 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#d98ba0 1px,transparent 1px);background-size:27px 27px;z-index:-1}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(12px,3vw,32px);padding:15px 12px;background:rgba(255,248,245,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,107,135,.16);font:12px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.nav a{text-decoration:none;opacity:.8}.nav a:hover{color:var(--rose);opacity:1}
+.hero{min-height:86vh;display:grid;place-items:center;text-align:center;padding:75px 22px 65px;position:relative}
+.hero-inner{max-width:780px;animation:rise 1s ease both}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(3.4rem,10vw,7.4rem);line-height:.92;font-weight:400;letter-spacing:-.055em;margin:22px 0;color:var(--deep)}
+h1 span{font-style:italic;color:var(--rose)}
+.subtitle{font-size:clamp(1.05rem,2.5vw,1.35rem);line-height:1.8;max-width:570px;margin:25px auto;color:#795967}
+.btn{border:0;border-radius:99px;padding:14px 24px;background:var(--deep);color:white;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 25px #733b5026;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:var(--rose);box-shadow:0 14px 30px #733b5030}
+.scroll{margin-top:55px;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a87888}
+.heart{position:absolute;color:#e7a2b4;opacity:.65;animation:float 7s ease-in-out infinite}
+.heart.one{top:19%;left:13%;font-size:26px}.heart.two{top:27%;right:15%;font-size:18px;animation-delay:1s}.heart.three{bottom:18%;right:20%;font-size:30px;animation-delay:2s}
+section{padding:82px 22px;scroll-margin-top:55px}
+.wrap{width:min(100%,960px);margin:auto}
+.section-head{text-align:center;margin-bottom:38px}
+.kicker{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.25em;color:var(--rose)}
+h2{font-weight:400;font-size:clamp(2.2rem,6vw,3.7rem);color:var(--deep);margin:12px 0}
+.lead{max-width:620px;margin:0 auto;line-height:1.85;color:#806574}
+.panel{background:var(--glass);border:1px solid #fff;box-shadow:0 18px 55px #733b5010;border-radius:24px;padding:clamp(24px,5vw,48px);backdrop-filter:blur(12px)}
+.message{text-align:center;font-size:1.22rem;line-height:2;max-width:760px;margin:auto}
+.message .sign{display:block;margin-top:25px;color:var(--rose);font-style:italic}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.memory{padding:24px 21px;background:rgba(255,255,255,.68);border:1px solid white;border-radius:20px;min-height:190px}
+.memory .num{font:11px Arial,sans-serif;letter-spacing:.15em;color:var(--rose)}
+.memory h3{font-size:1.35rem;font-weight:400;color:var(--deep);margin:16px 0 10px}
+.memory p{font-size:.98rem;line-height:1.7;color:#806574;margin:0}
+.reason-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.reason{padding:19px 20px;border-radius:16px;background:rgba(255,255,255,.62);display:flex;gap:14px;align-items:flex-start;line-height:1.65}
+.reason b{font-weight:400;color:var(--deep)}
+.reason .icon{font-size:20px}
+.letter{font-size:1.13rem;line-height:2}
+.letter p{margin:0 0 18px}
+.letter .closing{font-style:italic;color:var(--rose);margin-top:24px}
+.surprise{text-align:center;background:linear-gradient(135deg,#fff,#fbe6ec)}
+.surprise-reveal{display:none;margin:25px auto 0;max-width:570px;font-size:1.2rem;line-height:1.9;color:var(--deep)}
+.surprise-reveal.show{display:block;animation:rise .6s ease both}
+.question-box{text-align:center}
+.question{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.35;color:var(--deep);margin:12px auto 25px;max-width:650px}
+.answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.answer{border:1px solid #e8b7c5;background:#fff8f8;color:var(--deep);border-radius:99px;padding:13px 22px;cursor:pointer;font:13px Arial,sans-serif;transition:.2s}
+.answer:hover{background:#f7dce5;transform:translateY(-2px)}
+.response{min-height:35px;margin-top:20px;color:var(--rose);font-style:italic;font-size:1.12rem}
+footer{text-align:center;padding:38px 20px 55px;color:#9a7180;font-size:.95rem}
+footer .tiny{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+@media(max-width:700px){.nav{gap:13px;font-size:9px;letter-spacing:.04em}.memory-grid{grid-template-columns:1fr}.memory{min-height:0}.reason-grid{grid-template-columns:1fr}.hero{min-height:78vh}.heart.one{left:7%}.heart.two{right:7%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main navigation">
+<a href="#note">A note</a><a href="#memories">Memories</a><a href="#reasons">The little things</a><a href="#letter">A letter</a>
+</nav>
+<header class="hero">
+<span class="heart one">♡</span><span class="heart two">✧</span><span class="heart three">♡</span>
+<div class="hero-inner">
+<div class="eyebrow">A little corner of the internet</div>
+<h1>For <span>Abby.</span></h1>
+<p class="subtitle">Some people make ordinary days feel a little more beautiful. This little space is a reminder that you do.</p>
+<a class="btn" href="#note" style="display:inline-block;text-decoration:none">Come on in ♡</a>
+<div class="scroll">Made with a little extra thought · ↓</div>
+</div>
+</header>
+
+<section id="note"><div class="wrap">
+<div class="section-head"><div class="kicker">A note for you</div><h2>Just because it's you</h2></div>
+<div class="panel message">
+I wanted to make something that could remind you how appreciated you are. I enjoy getting to know you, hearing your thoughts, sharing random conversations, and finding little reasons to smile throughout the day. Thank you for the time, laughter, and moments you've shared with me. You don't have to be anything other than yourself to make those moments special.
+<span class="sign">— Someone who is glad to know you ♡</span>
+</div>
+</div></section>
+
+<section id="memories"><div class="wrap">
+<div class="section-head"><div class="kicker">Little moments, lovely memories</div><h2>Things worth keeping</h2><p class="lead">It's often the simplest moments that stay with us. Here are a few chapters from our little story.</p></div>
+<div class="memory-grid">
+<article class="memory"><div class="num">01 / THE CONVERSATIONS</div><h3>One more minute…</h3><p>Those long conversations that somehow make time move too quickly, with new things to learn about each other every time.</p></article>
+<article class="memory"><div class="num">02 / A DAY OUT</div><h3>Karura memories</h3><p>A day of fresh air, shared moments, and getting to enjoy the day together. A memory worth smiling about.</p></article>
+<article class="memory"><div class="num">03 / THE LITTLE THINGS</div><h3>Everyday magic</h3><p>The check-ins, the jokes, the unexpected conversations, and the small moments that make an ordinary day feel different.</p></article>
+</div>
+<p style="text-align:center;color:#a87888;font-size:.88rem;margin-top:18px">Add your favourite photos and more memories here whenever you like.</p>
+</div></section>
+
+<section id="reasons"><div class="wrap">
+<div class="section-head"><div class="kicker">A few things I appreciate</div><h2>Why you're special</h2><p class="lead">Not a checklist you have to live up to. Just little things worth appreciating.</p></div>
+<div class="reason-grid">
+<div class="reason"><span class="icon">♡</span><div><b>Your presence</b><br>There's something lovely about having you around and sharing a moment with you.</div></div>
+<div class="reason"><span class="icon">✧</span><div><b>Your individuality</b><br>The way you have your own thoughts, personality, and way of seeing the world.</div></div>
+<div class="reason"><span class="icon">☼</span><div><b>Your conversations</b><br>I appreciate how even a simple chat can turn into a highlight of my day.</div></div>
+<div class="reason"><span class="icon">❀</span><div><b>The person you're becoming</b><br>Your journey matters, and I hope you always give yourself credit for how far you've come.</div></div>
+</div>
+</div></section>
+
+<section id="letter"><div class="wrap">
+<div class="section-head"><div class="kicker">A few words from the heart</div><h2>A little letter</h2></div>
+<div class="panel letter">
+<p>Dear Abby,</p>
+<p>I may not always find the perfect words, but I hope you know that I genuinely appreciate you. Getting to know you has been a lovely experience, and I value the conversations, the laughter, and the memories we're making along the way.</p>
+<p>I don't want you to feel rushed or pressured by anything. I want things to unfold naturally, with honesty, kindness, and room for both of us to be ourselves. Whatever a day looks like, I hope you remember that you deserve peace, happiness, and people who appreciate you.</p>
+<p>Thank you for being part of some really good moments. Here's to more conversations, more laughter, and more memories still waiting to happen.</p>
+<p class="closing">With warmth, and a little extra appreciation ♡</p>
+</div>
+</div></section>
+
+<section><div class="wrap"><div class="panel surprise">
+<div class="kicker">A tiny surprise</div><h2>One little thing…</h2>
+<p class="lead">There's a message waiting behind this button. No clues. Just tap.</p>
+<button class="btn" id="surpriseBtn" type="button">Open your surprise ✨</button>
+<div class="surprise-reveal" id="surpriseText">If today has been a lot, I hope you find a reason to smile. If today has been wonderful, I hope tomorrow brings even more good things. Either way, never forget how much you deserve the good things life has to offer. ♡</div>
+</div></div></section>
+
+<section id="question"><div class="wrap"><div class="panel question-box">
+<div class="kicker">Before you go…</div>
+<div class="question">Abby, can I keep making more beautiful memories with you?</div>
+<div class="answers">
+<button class="answer" data-answer="That would be lovely. Here's to more good memories. ♡">Yes, let's do that ♡</button>
+<button class="answer" data-answer="No pressure at all. I'm glad we can enjoy the moments as they come. 🌷">Let's take it one day at a time 🌷</button>
+</div>
+<div class="response" id="response" aria-live="polite"></div>
+</div></div></section>
+
+<footer>
+<div>Made with care, just for Abby ♡</div>
+<div class="tiny">A little world · A lot of appreciation</div>
+</footer>
+<script>
+const surpriseBtn=document.getElementById('surpriseBtn');
+const surpriseText=document.getElementById('surpriseText');
+surpriseBtn.addEventListener('click',()=>{
+  const opened=surpriseText.classList.toggle('show');
+  surpriseBtn.textContent=opened?'A little more love ♡':'Open your surprise ✨';
+});
+document.querySelectorAll('.answer').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.getElementById('response').textContent=button.dataset.answer;
+  });
+});
+</script>
+</body>
+</html>
